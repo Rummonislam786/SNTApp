@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            Text("hello are you and it fixed some bugs", fontWeight = FontWeight.Bold)
+            Text("hello are you and it fixed some bugs and more bugs", fontWeight = FontWeight.Bold)
         }
     }
 }
