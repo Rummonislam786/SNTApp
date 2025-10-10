@@ -10,9 +10,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
 
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Sort
+
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +35,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.sntapp.note_features.presentation.notes.components.NoteItem
 import com.example.sntapp.note_features.presentation.notes.components.OrderSelection
+import com.example.sntapp.note_features.presentation.util.Screen
 import kotlinx.coroutines.launch
 
 
@@ -43,7 +45,9 @@ fun NotesScreen (navController : NavController, viewModel: NotesViewModel = hilt
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     Scaffold(floatingActionButton = {
-        FloatingActionButton(onClick = {},
+        FloatingActionButton(onClick = {
+            navController.navigate(Screen.AddEditNoteScreen.route)
+        },
                 containerColor = MaterialTheme.colorScheme.primary){
                 Icon(imageVector = Icons.Default.Add, contentDescription = "Add note")
             }
@@ -61,33 +65,31 @@ fun NotesScreen (navController : NavController, viewModel: NotesViewModel = hilt
                     IconButton(onClick = {
                         viewModel.onEvent(NotesEvent.ToggleOrderSection)
                     }) {
-                        Icon(imageVector = Icons.Default.Sort, contentDescription = "Sort")
+                        Icon(imageVector = Icons.AutoMirrored.Filled.Sort, contentDescription = "Sort")
                     }
-                    Text(
-                        text = "Sort",
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.headlineMedium
-                    )
                 }
-            }
-            AnimatedVisibility(visible = state.isOrderSectionVisible, enter = fadeIn() + slideInVertically(), exit = fadeOut() + slideOutVertically()) {
-                OrderSelection(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), noteOrder = state.noteOrder,
-                    onOrderChange = {
-                    viewModel.onEvent(NotesEvent.Order(it))
-                })
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(state.notes) { note ->
-                    NoteItem(note = note, modifier = Modifier.fillMaxWidth().clickable{}, onDeleteClick = {
-                        viewModel.onEvent(NotesEvent.DeleteNote(note))
-                        scope.launch {
-                            val result = snackbarHostState.showSnackbar("Note deleted", "Undo")
-                            if(result == SnackbarResult.ActionPerformed){
-                                viewModel.onEvent(NotesEvent.RestoreNote)
+                AnimatedVisibility(visible = state.isOrderSectionVisible, enter = fadeIn() + slideInVertically(), exit = fadeOut() + slideOutVertically()) {
+                    OrderSelection(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), noteOrder = state.noteOrder,
+                        onOrderChange = {
+                            viewModel.onEvent(NotesEvent.Order(it))
+                        })
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    items(state.notes) { note ->
+                        NoteItem(note = note, modifier = Modifier.fillMaxWidth().clickable{
+                            navController.navigate(Screen.AddEditNoteScreen.route + "?noteId=${note.id}&noteColor=${note.color}")
+                        }, onDeleteClick = {
+                            viewModel.onEvent(NotesEvent.DeleteNote(note))
+                            scope.launch {
+                                val result = snackbarHostState.showSnackbar("Note deleted", "Undo")
+                                if(result == SnackbarResult.ActionPerformed){
+                                    viewModel.onEvent(NotesEvent.RestoreNote)
+                                }
                             }
-                        }
-                    })
+                        })
+                        Spacer(modifier = Modifier.height(16.dp))
+                    }
                 }
             }
         }

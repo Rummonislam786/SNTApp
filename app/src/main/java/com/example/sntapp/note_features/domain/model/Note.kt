@@ -15,7 +15,7 @@ data class Note(
     @PrimaryKey val id: Int? = null
 ) {
     companion object {
-        val noteColors = listOf(MyPink,MyBlue,MyGreen,MyViolet,MyYellow,RedOrange, LightGreen, Violet, BabyBlue, RedPink)
+        val noteColors = listOf(MyPink,MyBlue,MyGreen,MyViolet,MyYellow,RedOrange, LightGreen)
     }
 }
 

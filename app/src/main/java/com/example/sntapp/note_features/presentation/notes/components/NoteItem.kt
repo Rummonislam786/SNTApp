@@ -65,7 +65,7 @@ fun NoteItem ( // 2. Change 'class' to 'fun'
         Column(modifier = Modifier.fillMaxSize().padding(16.dp).padding(end = 32.dp)){
             Text(text = note.title, style= MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = note.title, style= MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 5, overflow = TextOverflow.Ellipsis)
+            Text(text = note.content, style= MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 5, overflow = TextOverflow.Ellipsis)
 
         }
         IconButton(
