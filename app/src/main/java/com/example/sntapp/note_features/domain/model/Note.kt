@@ -11,7 +11,7 @@ data class Note(
     val content: String,
     val timestamp: Long,
     val color: Int,
-    val favorite: Boolean = false,
+    val isFavorite: Boolean = false,
     @PrimaryKey val id: Int? = null
 ) {
     companion object {

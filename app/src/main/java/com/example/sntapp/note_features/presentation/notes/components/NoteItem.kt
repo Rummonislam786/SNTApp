@@ -3,9 +3,12 @@ package com.example.sntapp.note_features.presentation.notes.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material.icons.outlined.FavoriteBorder
 
 
 import androidx.compose.material3.IconButton
@@ -20,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.layout.HorizontalAlignmentLine
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -34,7 +38,8 @@ fun NoteItem ( // 2. Change 'class' to 'fun'
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 10.dp,
     cutCornerSize: Dp = 30.dp,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
+    onFavoriteClick: (Note) -> Unit
 ) {
     // Now this code is valid inside a composable function
     Box(modifier = modifier) {
@@ -66,12 +71,31 @@ fun NoteItem ( // 2. Change 'class' to 'fun'
             Text(text = note.title, style= MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(modifier = Modifier.height(8.dp))
             Text(text = note.content, style= MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 5, overflow = TextOverflow.Ellipsis)
+            Spacer(modifier = Modifier.height(8.dp))
+            Row (modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End){
+                IconButton(
+                    onClick = onDeleteClick
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Delete note",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                IconButton(
+                    onClick = { onFavoriteClick(note) }
+                ) {
+                    Icon(
+                        imageVector = if (note.isFavorite) Icons.Default.Favorite else Icons.Outlined.FavoriteBorder,
+                        contentDescription = "Favorite note",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+//        Column(modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp)) {
+//
+//        }
 
-        }
-        IconButton(
-            onClick = onDeleteClick, modifier = Modifier.align(Alignment.BottomEnd)
-        ) {
-            Icon(imageVector = Icons.Default.Delete, contentDescription = "Delete note")
-        }
     }
 }

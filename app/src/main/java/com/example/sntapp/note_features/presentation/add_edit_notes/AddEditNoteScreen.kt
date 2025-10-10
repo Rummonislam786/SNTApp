@@ -24,6 +24,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -38,8 +40,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.sntapp.note_features.domain.model.Note
 import com.example.sntapp.note_features.presentation.add_edit_notes.components.TransparentHintTextField
+import com.example.sntapp.note_features.presentation.notes.NotesEvent
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+
+
 
 @Composable
 fun AddEditNoteScreen(
@@ -49,6 +54,8 @@ fun AddEditNoteScreen(
 ){
     val titleState = viewModel.noteTitle.value
     val contentState = viewModel.noteContent.value
+    val isFavState = viewModel.noteIsFav.value
+
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -110,6 +117,15 @@ fun AddEditNoteScreen(
                     )
                 }
         }
+            Spacer(modifier = Modifier.padding(16.dp))
+            Row (modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween){
+                Text("Favorite", style = MaterialTheme.typography.headlineSmall,color = Color.DarkGray)
+                Switch(
+                checked = isFavState,
+                onCheckedChange = {newCheckedState ->
+                    viewModel.onEvent(AddEditNoteEvent.ChangeFavorite(newCheckedState))
+                }
+            )}
             Spacer(modifier = Modifier.padding(16.dp))
             TransparentHintTextField(
                 text = titleState.text,

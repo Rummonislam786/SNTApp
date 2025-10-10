@@ -30,6 +30,10 @@ class AddEditNoteViewModel @Inject constructor(
     private val _noteColor = mutableIntStateOf(Note.noteColors.random().toArgb())
     val noteColor: State<Int> = _noteColor
 
+    private val _noteIsFav = mutableStateOf(false)
+    val noteIsFav: State<Boolean> = _noteIsFav
+
+
     private val _eventFlow = MutableSharedFlow<UiEvent>()
     val eventFlow = _eventFlow.asSharedFlow()
 
@@ -44,6 +48,7 @@ class AddEditNoteViewModel @Inject constructor(
                         _noteTitle.value = noteTitle.value.copy(text = note.title, isHintVisible = false)
                         _noteContent.value = noteContent.value.copy(text = note.content, isHintVisible = false)
                         _noteColor.intValue = note.color
+                        _noteIsFav.value = note.isFavorite
                     }
 
                 }
@@ -71,6 +76,9 @@ class AddEditNoteViewModel @Inject constructor(
                     isHintVisible = !event.focusState.isFocused && noteContent.value.text.isBlank()
                 )
             }
+            is AddEditNoteEvent.ChangeFavorite -> {
+                _noteIsFav.value = event.isFavorite
+            }
             is AddEditNoteEvent.ChangeColor -> {
                 _noteColor.intValue = event.color
             }
@@ -78,6 +86,7 @@ class AddEditNoteViewModel @Inject constructor(
                 viewModelScope.launch {
                     try{
                         noteUseCases.addNoteUseCase(Note(
+                            isFavorite = noteIsFav.value,
                             title = noteTitle.value.text,
                             content = noteContent.value.text,
                             timestamp = System.currentTimeMillis(),

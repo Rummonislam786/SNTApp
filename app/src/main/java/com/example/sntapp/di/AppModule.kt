@@ -37,7 +37,8 @@ object AppModule {
             getNotesUseCase = GetNotesUseCase(repo),
             deleteNoteUseCase = DeleteNoteUseCase(repo),
             addNoteUseCase = AddNoteUseCase(repo),
-            getSingleNoteUseCase = GetSingleNoteUseCase(repo)
+            getSingleNoteUseCase = GetSingleNoteUseCase(repo),
+            favoriteNoteUseCase = FavoriteNoteUseCase(repo)
         )
     }
 }

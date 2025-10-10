@@ -7,8 +7,11 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+//import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+//import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
 
@@ -42,6 +45,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun NotesScreen (navController : NavController, viewModel: NotesViewModel = hiltViewModel()){
     val state = viewModel.state.value
+    val favoriteNotes = state.notes.filter { it.isFavorite }
+    val otherNotes = state.notes.filter { !it.isFavorite }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     Scaffold(floatingActionButton = {
@@ -59,7 +64,7 @@ fun NotesScreen (navController : NavController, viewModel: NotesViewModel = hilt
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically)
                 {
                     Text(
-                        text = "Your note",
+                        text = "My notes",
                         style = MaterialTheme.typography.headlineMedium
                     )
                     IconButton(onClick = {
@@ -75,7 +80,11 @@ fun NotesScreen (navController : NavController, viewModel: NotesViewModel = hilt
                         })
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                LazyVerticalGrid(modifier = Modifier.fillMaxSize(),columns = GridCells.Fixed(2),
+                    contentPadding = PaddingValues(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
                     items(state.notes) { note ->
                         NoteItem(note = note, modifier = Modifier.fillMaxWidth().clickable{
                             navController.navigate(Screen.AddEditNoteScreen.route + "?noteId=${note.id}&noteColor=${note.color}")
@@ -87,7 +96,19 @@ fun NotesScreen (navController : NavController, viewModel: NotesViewModel = hilt
                                     viewModel.onEvent(NotesEvent.RestoreNote)
                                 }
                             }
+                        },
+                        onFavoriteClick = {
+                            val updatedFav = note.copy(isFavorite = !note.isFavorite)
+                            viewModel.onEvent(NotesEvent.FavoriteNote(updatedFav))
+                            scope.launch {
+                                if (note.isFavorite) {
+                                    snackbarHostState.showSnackbar("Note Unpinned")
+                                }
+                                else
+                                snackbarHostState.showSnackbar("Note Pinned")
+                            }
                         })
+
                         Spacer(modifier = Modifier.height(16.dp))
                     }
                 }

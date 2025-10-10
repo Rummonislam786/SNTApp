@@ -55,8 +55,12 @@ class NotesViewModel @Inject constructor(private val noteUseCases: NoteUseCases)
                     isOrderSectionVisible = !state.value.isOrderSectionVisible
                 )
             }
+            is NotesEvent.FavoriteNote -> {
+                viewModelScope.launch {
+                    noteUseCases.favoriteNoteUseCase(event.note)
+                }
+            }
         }
-
     }
     private fun getNotes(noteOrder: NoteOrder) {
         getNotesJob?.cancel()

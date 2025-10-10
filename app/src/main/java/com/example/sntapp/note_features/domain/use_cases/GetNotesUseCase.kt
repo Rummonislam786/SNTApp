@@ -16,7 +16,7 @@ class GetNotesUseCase(
             when(noteOrder.orderType) {
                 is OrderType.Ascending -> {
                     when(noteOrder) {
-                        is NoteOrder.Favorite -> notes.sortedBy { it.favorite }
+                        is NoteOrder.Favorite -> notes.sortedBy { it.isFavorite }
                         is NoteOrder.Title -> notes.sortedBy { it.title.lowercase() }
                         is NoteOrder.Date -> notes.sortedBy { it.timestamp }
                         is NoteOrder.Color -> notes.sortedBy { it.color }
@@ -24,7 +24,7 @@ class GetNotesUseCase(
                 }
                 is OrderType.Descending -> {
                     when(noteOrder) {
-                        is NoteOrder.Favorite -> notes.sortedByDescending { it.favorite }
+                        is NoteOrder.Favorite -> notes.sortedByDescending { it.isFavorite }
                         is NoteOrder.Title -> notes.sortedByDescending { it.title.lowercase() }
                         is NoteOrder.Date -> notes.sortedByDescending { it.timestamp }
                         is NoteOrder.Color -> notes.sortedByDescending { it.color }
