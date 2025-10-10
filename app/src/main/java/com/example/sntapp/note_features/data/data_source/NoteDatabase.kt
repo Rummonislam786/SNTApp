@@ -7,6 +7,7 @@ import com.example.sntapp.note_features.domain.model.Note
 @Database(
     entities = [Note::class],
     version = 1,
+    exportSchema = false
 )
 abstract class NoteDatabase: RoomDatabase() {
     abstract val noteDao: NoteDao

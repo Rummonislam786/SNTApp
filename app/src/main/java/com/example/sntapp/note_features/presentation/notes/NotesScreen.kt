@@ -115,11 +115,14 @@ fun NotesScreen (navController : NavController,isDarkMode: Boolean,
                         })
                     OutlinedTextField(
                         colors = TextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.LightGray,
-                            focusedContainerColor = Color.Gray,
-                            unfocusedContainerColor = Color.DarkGray,
-                            disabledContainerColor = Color.Gray,
+                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            disabledContainerColor = MaterialTheme.colorScheme.surfaceDim,
+                            cursorColor = MaterialTheme.colorScheme.primary,
+                            focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                            unfocusedIndicatorColor = MaterialTheme.colorScheme.outline
                         ),
                         value = state.searchQuery,
                         onValueChange = { query ->
@@ -133,8 +136,7 @@ fun NotesScreen (navController : NavController,isDarkMode: Boolean,
                             )
                         },
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp)),
+                            .fillMaxWidth(),
                         singleLine = true,
                         textStyle = MaterialTheme.typography.bodyLarge
                     )
