@@ -15,7 +15,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -23,7 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.layout.HorizontalAlignmentLine
+
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -32,8 +32,8 @@ import androidx.core.graphics.ColorUtils
 import com.example.sntapp.note_features.domain.model.Note
 
 
-@Composable // 1. Add the @Composable annotation
-fun NoteItem ( // 2. Change 'class' to 'fun'
+@Composable
+fun NoteItem (
     note: Note,
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 10.dp,
@@ -41,7 +41,7 @@ fun NoteItem ( // 2. Change 'class' to 'fun'
     onDeleteClick: () -> Unit,
     onFavoriteClick: (Note) -> Unit
 ) {
-    // Now this code is valid inside a composable function
+
     Box(modifier = modifier) {
         Canvas(modifier = Modifier.matchParentSize()) {
             val clipPath = Path().apply {

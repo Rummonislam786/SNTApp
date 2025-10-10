@@ -55,6 +55,11 @@ class NotesViewModel @Inject constructor(private val noteUseCases: NoteUseCases)
                     isOrderSectionVisible = !state.value.isOrderSectionVisible
                 )
             }
+            is NotesEvent.Search -> {
+                _state.value = state.value.copy(searchQuery = event.query)
+                getNotes(state.value.noteOrder)
+            }
+
             is NotesEvent.FavoriteNote -> {
                 viewModelScope.launch {
                     noteUseCases.favoriteNoteUseCase(event.note)
@@ -65,7 +70,18 @@ class NotesViewModel @Inject constructor(private val noteUseCases: NoteUseCases)
     private fun getNotes(noteOrder: NoteOrder) {
         getNotesJob?.cancel()
         getNotesJob = noteUseCases.getNotesUseCase(noteOrder).onEach { notes ->
-            _state.value = state.value.copy( notes = notes, noteOrder = noteOrder)
+            val filteredNotes = if (state.value.searchQuery.isBlank()) {
+                notes
+            } else {
+                notes.filter {
+                    it.title.contains(state.value.searchQuery, ignoreCase = true) ||
+                            it.content.contains(state.value.searchQuery, ignoreCase = true)
+                }
+            }
+            _state.value = state.value.copy(
+                notes = filteredNotes,
+                noteOrder = noteOrder
+            )
         }.launchIn(viewModelScope)
     }
 }

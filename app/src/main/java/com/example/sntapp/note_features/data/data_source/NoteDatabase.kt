@@ -6,12 +6,10 @@ import com.example.sntapp.note_features.domain.model.Note
 
 @Database(
     entities = [Note::class],
-    version = 1
+    version = 1,
 )
-
 abstract class NoteDatabase: RoomDatabase() {
     abstract val noteDao: NoteDao
-
     companion object {
         const val DB_Name = "note_db"
     }
